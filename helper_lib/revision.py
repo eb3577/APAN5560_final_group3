@@ -1,8 +1,13 @@
 """Revise explanations for readability while preserving facts and citations."""
 from __future__ import annotations
+from multiprocessing import context
 import re
 from config import BASE_DIR
-from .model import generate_text
+from .model import (
+    generate_text,
+    reset_generation_temperature,
+    set_generation_temperature,
+)
 from .readability import (
     LEVEL_TARGETS,
     assess_level,
@@ -10,6 +15,7 @@ from .readability import (
     format_grade_target,
     score_readability,
 )
+from .text_cleanup import clean_generated_text
 from .schemas import (
     AnswerDraft,
     ExplanationLevel,
@@ -173,8 +179,16 @@ def revise_explanation(
             context=context,
             feedback=feedback,
         )
-        raw_revision = generate_text(prompt)
-        candidate, citation_error = _parse_and_validate_revision(raw_revision, sources)
+        # Keep attempt 1 deterministic, then enable mild sampling on retries
+        temp = 0.0 if attempt == 1 else min(0.2 + 0.2 * (attempt - 1), 0.7)
+        token = set_generation_temperature(temp)
+        try:
+            raw_revision = generate_text(prompt)
+        finally:
+            reset_generation_temperature(token)
+
+        cleaned_revision = clean_generated_text(raw_revision)
+        candidate, citation_error = _parse_and_validate_revision(cleaned_revision, sources)
 
         if candidate is None:
             feedback = list(best_assessment.reasons) + [
