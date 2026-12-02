@@ -1,0 +1,24 @@
+{
+  "question_count": 3,
+  "levels": [
+    "simple",
+    "standard",
+    "advanced"
+  ],
+  "generation_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "generation_device": "mps",
+  "generation_max_new_tokens": 128,
+  "generation_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "chunks_sha256": "cfa2f9270b717c50b5c4fbaf3229dbe8a717813a1cbec1e9d442be90b45fc7ec",
+  "retrieval_top_k": 1,
+  "reranking": false,
+  "readability_targets": {
+    "simple": "4-7.5",
+    "standard": "8-11.5",
+    "advanced": "12+"
+  },
+  "textstat": "0.7.13",
+  "design": "One common retrieved passage and initial draft per question and level."
+}

@@ -1,0 +1,67 @@
+{
+  "total_pairs": 9,
+  "answered_pairs": 9,
+  "changed_answers": 2,
+  "levels": {
+    "simple": {
+      "answered_pairs": 3,
+      "assessable_pairs": 3,
+      "target_met": {
+        "baseline": 0,
+        "improved": 0
+      },
+      "metrics": {
+        "flesch_kincaid_grade": {
+          "comparable_pairs": 3,
+          "baseline": 9.69,
+          "improved": 9.69
+        },
+        "smog_grade": {
+          "comparable_pairs": 3,
+          "baseline": 11.16,
+          "improved": 11.16
+        }
+      }
+    },
+    "standard": {
+      "answered_pairs": 3,
+      "assessable_pairs": 3,
+      "target_met": {
+        "baseline": 1,
+        "improved": 1
+      },
+      "metrics": {
+        "flesch_kincaid_grade": {
+          "comparable_pairs": 3,
+          "baseline": 11.51,
+          "improved": 11.45
+        },
+        "smog_grade": {
+          "comparable_pairs": 3,
+          "baseline": 12.83,
+          "improved": 12.74
+        }
+      }
+    },
+    "advanced": {
+      "answered_pairs": 3,
+      "assessable_pairs": 3,
+      "target_met": {
+        "baseline": 2,
+        "improved": 2
+      },
+      "metrics": {
+        "flesch_kincaid_grade": {
+          "comparable_pairs": 3,
+          "baseline": 12.43,
+          "improved": 12.43
+        },
+        "smog_grade": {
+          "comparable_pairs": 3,
+          "baseline": 13.91,
+          "improved": 13.91
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+question_id,level,mode,factual_accuracy,relevance,citation_support,notes
+V01,simple,baseline,2,2,2,"Lists passage-supported symptoms and directly answers the question."
+V01,simple,improved,1,2,1,"Keeps several relevant symptoms but adds unsupported generalizations about obstruction and stone size or location. Discusses surgery and ends mid-sentence."
+V01,standard,baseline,1,1,1,"Includes severe pain and urinary bleeding. The earliest-symptom and obstruction claims lack support in the supplied passage. The list is cut off."
+V01,standard,improved,1,1,1,"Changes a heading and retains the baseline's unsupported claims and incomplete list."
+V01,advanced,baseline,1,1,1,"Lists supported pain and bleeding, but adds claims about duration, radiation, and timing beyond the supplied passage. Ends mid-sentence."
+V01,advanced,improved,1,1,1,"Retains the main claims and coverage gaps without materially improving source support."

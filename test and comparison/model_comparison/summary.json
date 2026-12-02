@@ -1,0 +1,23 @@
+{
+  "pairs": 6,
+  "original": {
+    "answered": 6,
+    "targets_met": 2,
+    "median_generation_seconds_including_first_call": 12.77,
+    "manual_rubric_means": {
+      "factual_accuracy": 0.67,
+      "relevance": 1.33,
+      "citation_support": 1
+    }
+  },
+  "candidate": {
+    "answered": 6,
+    "targets_met": 3,
+    "median_generation_seconds_including_first_call": 143.12,
+    "manual_rubric_means": {
+      "factual_accuracy": 1,
+      "relevance": 1.67,
+      "citation_support": 1
+    }
+  }
+}

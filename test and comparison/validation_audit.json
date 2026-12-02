@@ -1,0 +1,222 @@
+{
+  "pairs": 9,
+  "answered_pairs": 9,
+  "review_rows": 18,
+  "target_met": {
+    "baseline": 3,
+    "improved": 3
+  },
+  "review_means": {
+    "baseline": {
+      "factual_accuracy": 0.78,
+      "relevance": 1.44,
+      "citation_support": 1
+    },
+    "improved": {
+      "factual_accuracy": 0.78,
+      "relevance": 1.44,
+      "citation_support": 1
+    }
+  },
+  "cases": [
+    {
+      "question_id": "Q01",
+      "level": "simple",
+      "baseline": {
+        "grade": 10.77,
+        "smog": 11.54,
+        "difficult_word_ratio": 0.306,
+        "target_met": false,
+        "source_ids": [
+          "3157-003"
+        ]
+      },
+      "improved": {
+        "grade": 10.77,
+        "smog": 11.54,
+        "difficult_word_ratio": 0.306,
+        "target_met": false,
+        "source_ids": [
+          "3157-003"
+        ]
+      }
+    },
+    {
+      "question_id": "Q01",
+      "level": "standard",
+      "baseline": {
+        "grade": 10.65,
+        "smog": 12.03,
+        "difficult_word_ratio": 0.344,
+        "target_met": true,
+        "source_ids": [
+          "3157-003"
+        ]
+      },
+      "improved": {
+        "grade": 10.65,
+        "smog": 12.03,
+        "difficult_word_ratio": 0.344,
+        "target_met": true,
+        "source_ids": [
+          "3157-003"
+        ]
+      }
+    },
+    {
+      "question_id": "Q01",
+      "level": "advanced",
+      "baseline": {
+        "grade": 10.58,
+        "smog": 11.54,
+        "difficult_word_ratio": 0.347,
+        "target_met": false,
+        "source_ids": [
+          "3157-003"
+        ]
+      },
+      "improved": {
+        "grade": 10.58,
+        "smog": 11.54,
+        "difficult_word_ratio": 0.347,
+        "target_met": false,
+        "source_ids": [
+          "3157-003"
+        ]
+      }
+    },
+    {
+      "question_id": "Q02",
+      "level": "simple",
+      "baseline": {
+        "grade": 7.6,
+        "smog": 9.96,
+        "difficult_word_ratio": 0.213,
+        "target_met": false,
+        "source_ids": [
+          "139-001"
+        ]
+      },
+      "improved": {
+        "grade": 7.6,
+        "smog": 9.96,
+        "difficult_word_ratio": 0.213,
+        "target_met": false,
+        "source_ids": [
+          "139-001"
+        ]
+      }
+    },
+    {
+      "question_id": "Q02",
+      "level": "standard",
+      "baseline": {
+        "grade": 12.25,
+        "smog": 13.43,
+        "difficult_word_ratio": 0.373,
+        "target_met": false,
+        "source_ids": [
+          "139-001"
+        ]
+      },
+      "improved": {
+        "grade": 12.25,
+        "smog": 13.43,
+        "difficult_word_ratio": 0.373,
+        "target_met": false,
+        "source_ids": [
+          "139-001"
+        ]
+      }
+    },
+    {
+      "question_id": "Q02",
+      "level": "advanced",
+      "baseline": {
+        "grade": 12.83,
+        "smog": 14.55,
+        "difficult_word_ratio": 0.324,
+        "target_met": true,
+        "source_ids": [
+          "139-001"
+        ]
+      },
+      "improved": {
+        "grade": 12.83,
+        "smog": 14.55,
+        "difficult_word_ratio": 0.324,
+        "target_met": true,
+        "source_ids": [
+          "139-001"
+        ]
+      }
+    },
+    {
+      "question_id": "Q03",
+      "level": "simple",
+      "baseline": {
+        "grade": 10.71,
+        "smog": 11.98,
+        "difficult_word_ratio": 0.237,
+        "target_met": false,
+        "source_ids": [
+          "2784-001"
+        ]
+      },
+      "improved": {
+        "grade": 10.71,
+        "smog": 11.98,
+        "difficult_word_ratio": 0.237,
+        "target_met": false,
+        "source_ids": [
+          "2784-001"
+        ]
+      }
+    },
+    {
+      "question_id": "Q03",
+      "level": "standard",
+      "baseline": {
+        "grade": 11.64,
+        "smog": 13.02,
+        "difficult_word_ratio": 0.452,
+        "target_met": false,
+        "source_ids": [
+          "2784-001"
+        ]
+      },
+      "improved": {
+        "grade": 11.45,
+        "smog": 12.75,
+        "difficult_word_ratio": 0.442,
+        "target_met": false,
+        "source_ids": [
+          "2784-001"
+        ]
+      }
+    },
+    {
+      "question_id": "Q03",
+      "level": "advanced",
+      "baseline": {
+        "grade": 13.89,
+        "smog": 15.65,
+        "difficult_word_ratio": 0.461,
+        "target_met": true,
+        "source_ids": [
+          "2784-001"
+        ]
+      },
+      "improved": {
+        "grade": 13.89,
+        "smog": 15.65,
+        "difficult_word_ratio": 0.461,
+        "target_met": true,
+        "source_ids": [
+          "2784-001"
+        ]
+      }
+    }
+  ],
+  "chart_summary_matches_recomputed_metrics": true
+}

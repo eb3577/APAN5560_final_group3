@@ -1,0 +1,7 @@
+question_id,level,factual_accuracy,relevance,citation_support,notes
+Q01,simple,1,2,1,"Covers one-sided throbbing pain, light and sound sensitivity, and nausea. Adds unsupported details about squeezing pain, concentration and difficulty moving."
+Q01,standard,1,1,1,"Restores the no-headache caveat and covers sensory sensitivity. It frames the aura effects ambiguously, omits nausea, and ends with an unfinished bullet."
+Q01,advanced,1,1,1,"Gives the correct pain pattern and no-headache caveat but adds unsupported sensory details and omits nausea and sensitivity to light or sound as symptoms."
+Q03,simple,1,2,1,"Explains narrowing or closure and resumed breathing in plain language. Adds unsupported claims about tiredness and the relationship between blockage and snoring."
+Q03,standard,1,2,1,"Explains blockage and breathing pauses directly. Says up to 30 pauses per hour where the passage says 30 or more, and adds an unsupported deep-sleep claim."
+Q03,advanced,1,2,1,"Covers airway collapse and breathing pauses. Adds mechanisms and a nightly frequency beyond the passage, omits shallow breathing, and ends mid-sentence."
