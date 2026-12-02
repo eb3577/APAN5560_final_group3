@@ -4,6 +4,7 @@ import re
 
 from config import BASE_DIR
 from .model import generate_text
+from .text_cleanup import clean_generated_text
 from .errors import InvalidGeneratedAnswer
 from .schemas import AnswerDraft, ExplanationLevel, RetrievedPassage
 
@@ -24,6 +25,7 @@ def generate_explanation(question: str, level: ExplanationLevel,
     )
     template = (BASE_DIR / "prompts" / f"{level.value}.txt").read_text(encoding="utf-8")
     text = generate_text(template.format(question=question.strip(), context=context)).strip()
+    text = clean_generated_text(text)
     if not text or text.upper().startswith("INSUFFICIENT_EVIDENCE"):
         return AnswerDraft(text="")
 
