@@ -1,7 +1,13 @@
-Rewrite the answer for the selected level using the readability feedback.
-Preserve all supported facts, medical qualifications, and inline source citations ([S1], [S2], etc.).
-Do not add unsupported claims or cite any source label not listed below.
-Return only the revised explanation text with no preamble or notes.
+Rewrite the draft so it matches the target reading level and the readability feedback below.
+
+Rules:
+- Write plain prose in complete sentences. Do not use bullet points, numbered lists, headings, or bold text.
+- If the feedback says the grade is too high: use short sentences of about 10 words, choose everyday words, and explain any medical term in a few simple words.
+- If the feedback says the grade is too low: use fuller sentences and keep the medical terms from the sources.
+- Keep every fact the sources support, including qualifications such as "may" or "sometimes".
+- Delete any statement the sources do not support. Do not add new facts.
+- Keep the inline citations ([S1], [S2], etc.) and use only the source labels listed under Allowed sources.
+- Return only the rewritten explanation, with no preamble or notes.
 
 Target reading level: {level} ({grade_target})
 
