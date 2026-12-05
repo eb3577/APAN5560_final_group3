@@ -1,6 +1,5 @@
 """Revise explanations for readability while preserving facts and citations."""
 from __future__ import annotations
-from multiprocessing import context
 import re
 from config import BASE_DIR
 from .model import (
@@ -31,6 +30,11 @@ CITATION_PATTERN = re.compile(r"\[S([^\[\]]*)\]")
 # Reject revisions that "pass" by collapsing into a few short sentences.
 MIN_REVISION_SENTENCES = 3
 MIN_LENGTH_RATIO = 0.5  # of the original draft's word count; tune after live runs
+
+
+def retry_temperature(attempt: int) -> float:
+    """Sampling temperature for a revision attempt: greedy first, mild sampling on retries."""
+    return 0.0 if attempt == 1 else min(0.2 + 0.2 * (attempt - 1), 0.7)
 
 
 def _grade_distance(level: ExplanationLevel, scores: ReadabilityScores) -> float:
@@ -180,8 +184,7 @@ def revise_explanation(
             feedback=feedback,
         )
         # Keep attempt 1 deterministic, then enable mild sampling on retries
-        temp = 0.0 if attempt == 1 else min(0.2 + 0.2 * (attempt - 1), 0.7)
-        token = set_generation_temperature(temp)
+        token = set_generation_temperature(retry_temperature(attempt))
         try:
             raw_revision = generate_text(prompt)
         finally:

@@ -12,7 +12,7 @@ from .generator import generate_explanation
 from .model import DEFAULT_MODEL, DEFAULT_REVISION
 from .readability import assess_level, format_grade_target, score_readability
 from .retrieval import retrieve_passages
-from .revision import revise_explanation
+from .revision import retry_temperature, revise_explanation
 from .schemas import ExplanationLevel
 
 
@@ -68,6 +68,9 @@ def run_evaluation(questions_path: Path, results_dir: Path) -> None:
         "embedding_model": embedding["model"],
         "embedding_revision": embedding["model_revision"],
         "chunks_sha256": embedding["input_sha256"],
+        "generation_seed": int(os.environ.get("GENERATION_SEED", "0")),
+        # Default max_attempts is 2: attempt 1 is greedy, attempt 2 samples.
+        "revision_temperatures": [retry_temperature(attempt) for attempt in (1, 2)],
         "retrieval_top_k": 1,
         "reranking": False,
         "readability_targets": {level.value: format_grade_target(level) for level in ExplanationLevel},

@@ -39,18 +39,6 @@ def _strip_citations(text: str) -> str:
     """Remove inline [S#] and trailing 'Source: [S1]' markers before scoring prose."""
     return _CITATION_TAG_RE.sub("", text).strip()
 
-def _normalize_for_scoring(text: str) -> str:
-    cleaned = _strip_citations(text)
-    lines = []
-    for line in cleaned.splitlines():
-        stripped = re.sub(r"^\s*(?:[-*•]|\d+[.)])\s+", "", line).strip()
-        if not stripped:
-            continue
-        if stripped[-1] not in ".!?":
-            stripped += "."
-        lines.append(stripped)
-    return " ".join(lines)
-
 
 def composite_grade(scores: ReadabilityScores) -> float | None:
     """Grade used for target decisions: Flesch-Kincaid only.
@@ -63,7 +51,7 @@ def composite_grade(scores: ReadabilityScores) -> float | None:
 
 def score_readability(text: str) -> ReadabilityScores:
     """Calculate FKGL and SMOG; return None plus notes when a metric is not applicable."""
-    cleaned = _normalize_for_scoring(text)
+    cleaned = _strip_citations(text)
     if not cleaned:
         return ReadabilityScores(
             flesch_kincaid_grade=None,
@@ -131,7 +119,7 @@ def assess_level(
     grade_ok = grade >= min_grade and (max_grade is None or grade <= max_grade)
     target_label = format_grade_target(resolved_level)
 
-    cleaned = _normalize_for_scoring(text)
+    cleaned = _strip_citations(text)
     difficult_ratio = round(textstat.difficult_words(cleaned) / scores.word_count, 3)
     min_term, max_term = TERMINOLOGY_TARGETS[resolved_level]
     terminology_ok = min_term <= difficult_ratio <= max_term

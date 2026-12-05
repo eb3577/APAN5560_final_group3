@@ -74,6 +74,10 @@ def generate_text(prompt: str, max_new_tokens: int | None = None) -> str:
             "top_k": None,
         }
 
+    if temperature > 0.0:
+        # Reproducible sampling: same prompt + seed gives the same retry text.
+        torch.manual_seed(int(os.environ.get("GENERATION_SEED", "0")))
+
     with torch.inference_mode():
         output = model.generate(**inputs, max_new_tokens=max_new_tokens, **gen_kwargs)
 
