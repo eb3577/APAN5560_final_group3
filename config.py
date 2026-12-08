@@ -1,4 +1,4 @@
-"""Project paths and starting settings. Model choices are still pending."""
+"""Project paths and starting settings."""
 import os
 from pathlib import Path
 

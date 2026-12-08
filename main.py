@@ -1,4 +1,4 @@
-"""OWNER: Erik. Run with: uvicorn main:app --reload --port 8000."""
+"""Run with: uvicorn main:app --reload --port 8000."""
 from fastapi import FastAPI, HTTPException
 from app.health_assistant import explain
 from helper_lib.errors import ComponentNotImplemented, ResourceUnavailable, InvalidGeneratedAnswer
@@ -13,8 +13,7 @@ app = FastAPI(
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "stage": "integration", "pipeline_ready": False,
-            "note": "Server is running; model quality is still under review."}
+    return {"status": "ok"}
 
 
 @app.post("/explain", response_model=ExplainResponse,

@@ -1,4 +1,4 @@
-"""Shared inputs/outputs. Coordinate field changes; adapt source data in the loader."""
+"""Shared inputs/outputs."""
 from enum import Enum
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl
