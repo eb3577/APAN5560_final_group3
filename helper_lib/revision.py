@@ -29,7 +29,7 @@ CITATION_PATTERN = re.compile(r"\[S([^\[\]]*)\]")
 
 # Reject revisions that "pass" by collapsing into a few short sentences.
 MIN_REVISION_SENTENCES = 3
-MIN_LENGTH_RATIO = 0.5  # of the original draft's word count; tune after live runs
+MIN_LENGTH_RATIO = 0.5  # Minimum fraction of the original draft's word count.
 
 
 def retry_temperature(attempt: int) -> float:
@@ -63,7 +63,7 @@ def _parse_and_validate_revision(
     raw_text: str,
     sources: dict[str, Passage],
 ) -> tuple[AnswerDraft | None, str | None]:
-    """Parse [S#] citations the same way as generator.py and verify grounding."""
+    """Check that citation labels refer to supplied passages, not factual accuracy."""
     text = raw_text.strip()
     if not text or text.upper().startswith("INSUFFICIENT_EVIDENCE"):
         return None, "Revision returned empty text or INSUFFICIENT_EVIDENCE; keep supported content."

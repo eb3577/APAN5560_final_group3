@@ -1,7 +1,7 @@
 """Run with: uvicorn main:app --reload --port 8000."""
 from fastapi import FastAPI, HTTPException
 from app.health_assistant import explain
-from helper_lib.errors import ComponentNotImplemented, ResourceUnavailable, InvalidGeneratedAnswer
+from helper_lib.errors import ResourceUnavailable, InvalidGeneratedAnswer
 from helper_lib.schemas import ExplainRequest, ExplainResponse
 
 app = FastAPI(
@@ -17,18 +17,14 @@ def health():
 
 
 @app.post("/explain", response_model=ExplainResponse,
-          responses={501: {"description": "Component not implemented"},
-                     503: {"description": "Required resource unavailable"},
+          responses={503: {"description": "Required resource unavailable"},
                      502: {"description": "Generated answer has invalid citations"},
                      422: {"description": "Invalid request"}})
 def explain_health(request: ExplainRequest):
     try:
         return explain(request)
-    except ComponentNotImplemented as exc:
-        raise HTTPException(status_code=501, detail=str(exc)) from exc
     except ResourceUnavailable as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
-
     except InvalidGeneratedAnswer as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
     except ValueError as exc:
